@@ -1,4 +1,4 @@
-# Final Nanbeige → teammate full evaluation
+# Final Nanbeige â†’ teammate full evaluation
 
 Use candidate **`nanbeige-final-core-v1`**, not a pipeline smoke-test model and
 not the downloaded Nanbeige base. Start with its Q8_0 merged GGUF to preserve
@@ -24,9 +24,18 @@ converts base models.
 
 ## Serve with pinned tooling
 
-On the approved Linux GPU host, use the existing `serve/` installation
-instructions and llama.cpp b12020, source commit
-`0ec4027a2a0183de87c007069adddc06e665f7de`. Then from the repository root:
+On the approved Linux x86_64 NVIDIA host, use llama.cpp b12020, source commit
+`0ec4027a2a0183de87c007069adddc06e665f7de`. From the repository root, install the
+CUDA release explicitly (the installer's default Linux variant is CPU):
+
+```bash
+VARIANT=cuda bash serve/install_llamacpp.sh
+```
+
+This release uses CUDA 12.8; use a compatible NVIDIA driver. The installer needs
+Bash, Python 3.11+, GitHub access, curl and tar. If the host already has the
+correct CUDA build, set `LLAMA_CPP_DIR` to its binary directory and use it
+consistently during install/launch. Then:
 
 ```bash
 GGUF=/absolute/path/Nanbeige-Q8_0.gguf bash serve/run_local.sh nanbeige42 q8_0

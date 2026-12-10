@@ -32,7 +32,7 @@ def check():
         assert re.fullmatch('[0-9a-f]{64}', export['sha256']) and export['bytes'] > 0
     # Resolve links in the new entry documentation; legacy documents remain historical.
     paths = [ROOT / 'README.md', ROOT / 'finetune/VALIDATION.md']
-    paths += [ROOT / 'docs' / (name + '.md') for name in ('quickstart','data','historical-workflows','reproduction','testing','evaluation-handoff')]
+    paths += [ROOT / 'docs' / (name + '.md') for name in ('quickstart','data','historical-workflows','reproduction','testing','evaluation-handoff','teammate-handoff')]
     paths += list((ROOT / 'reports').glob('*/README.md'))
     for path in paths:
         for link in re.findall(r'\[[^\]]*\]\(([^)]+)\)', path.read_text(encoding='utf-8')):

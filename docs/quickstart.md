@@ -11,7 +11,9 @@ scratch space for runtimes, caches, exports and backup staging. Other GPUs must
 pass the full-context check; minimum profile VRAM is only a screening estimate.
 The VM used NVIDIA driver 570.195.03. The locked Qwen runtime uses CUDA 12.8;
 Nanbeige uses CUDA 12.1, so the driver must support the selected runtime.
-See `../reports/pipeline-validation/README.md` for measured results and remaining limitations.
+HF merge/export also needs available host RAM: the current profile checks require
+20 GiB for Qwen3-4B or 16 GiB for Nanbeige, in addition to disk/VRAM.
+See the [qualification matrix](../reports/pipeline-validation/README.md) for measured results and remaining limitations.
 
 ## Install in a clean controller environment
 
@@ -54,7 +56,9 @@ qoherent-ft setup --model qwen3-4b
 qoherent-ft prepare runs/smoke
 ```
 
-For Nanbeige, use `nanbeige-3b` in both commands and choose a new run directory.
+For Nanbeige, replace `qwen3-4b` with `nanbeige-3b` in **every** model-specific
+command below (CPU setup, GPU setup and any recovery setup), and choose a new
+run directory for the second model.
 Review `config.yaml`, `prepared/report.json` and `prepared/review.jsonl`.
 Expected for these examples: six serialized conversations, four train and two
 validation, with zero quarantined, excluded, duplicate or over-context records.

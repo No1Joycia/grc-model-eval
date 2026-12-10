@@ -4,6 +4,9 @@ Reproducible Q&A + tool-trace QLoRA training, pinned inference tools, and the
 model-development record for Qoherent. The full GRC benchmark is a separate
 teammate-owned repository; this repository does not replace it.
 
+Send teammates the [handoff checklist](docs/teammate-handoff.md) to distinguish the
+pipeline pilot from final-model evaluation and arrange the required access.
+
 ## Start here
 
 | Your task | Entry point |
@@ -17,7 +20,7 @@ teammate-owned repository; this repository does not replace it.
 | Reproduce earlier experiments | [Reproduction](docs/reproduction.md) and [historical workflows](docs/historical-workflows.md) |
 | Contribute or check an installation | [Testing](docs/testing.md) |
 
-## Current status — December 10, 2026
+## Current status â€” December 10, 2026
 
 **Final quality candidate:** Nanbeige trained for 308 updates on 2,461 eligible
 core Q&A + trace conversations; optional recovery training remained separate.
