@@ -1,0 +1,33 @@
+{
+  "name": "north-mixed-pilot-v1",
+  "model": "CohereLabs/North-Mini-Code-1.0",
+  "revision": "d11e61a842617a22dc328552fa5bb86231ee4f37",
+  "transformers_commit": "4dd334ed329f1afe55fb9427d2293f72bb9704e6",
+  "peft_commit": "173dca9bd48a9252f56030a3e0e8763608b93b86",
+  "context": 16384,
+  "max_steps": 307,
+  "gradient_accumulation": 8,
+  "seed": 42,
+  "learning_rate": 0.00005,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "warmup_ratio": 0.03,
+  "max_grad_norm": 1.0,
+  "checkpoint_steps": 25,
+  "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"],
+  "adapter_policy": "attention-only pilot; frozen NF4 experts and dense MLP; differs from Nanbeige all-projection placement",
+  "peak_reserved_gib": 72,
+  "evaluation": {
+    "precision": "Q8_0",
+    "context": 65536,
+    "slots": 1,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "thinking": true,
+    "seed": 42,
+    "knowledge_max_tokens": 16384,
+    "llama_build": "b12020",
+    "benchmark_commit": "b539558ac1a2e85d2e029de877c03389781e7842"
+  }
+}

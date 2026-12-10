@@ -1,0 +1,9 @@
+{
+  "model_revision": "d11e61a842617a22dc328552fa5bb86231ee4f37",
+  "template_identity": "24b7ecf2723f875304a119c620989e71ce677420ec821c82bb4a969cccbaa4d7",
+  "benchmark_snapshot_sha256": "290bd673974b6cf1b36e30131f4ee78d2ae05bab1b57c7d02c125e48c192ebbe",
+  "references": [
+    "https://huggingface.co/CohereLabs/North-Mini-Code-1.0",
+    "https://github.com/huggingface/transformers/commit/4dd334ed329f1afe55fb9427d2293f72bb9704e6"
+  ]
+}

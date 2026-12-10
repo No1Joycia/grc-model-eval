@@ -1,0 +1,10 @@
+transformers==4.45.1
+tokenizers==0.20.3
+huggingface_hub==0.36.2
+Jinja2==3.1.6
+PyYAML==6.0.3
+jsonschema==4.26.0
+tiktoken==0.13.0
+numpy==1.26.4
+sentencepiece==0.2.1
+protobuf==5.28.3

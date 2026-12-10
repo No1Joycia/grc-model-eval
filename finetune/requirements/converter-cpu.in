@@ -1,0 +1,7 @@
+# b12020 converter requirements, with the audited North native-tokenizer override.
+torch==2.11.0
+numpy==2.2.6
+sentencepiece==0.2.3
+protobuf==4.25.8
+transformers @ git+https://github.com/huggingface/transformers.git@4dd334ed329f1afe55fb9427d2293f72bb9704e6
+gguf @ git+https://github.com/ggml-org/llama.cpp.git@0ec4027a2#subdirectory=gguf-py

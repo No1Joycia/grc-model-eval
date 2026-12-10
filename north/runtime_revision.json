@@ -1,0 +1,7 @@
+{
+  "revision": "v1.5",
+  "reason": "Automatic optional Hub kernel switching hit publisher-verification rate limits during the train/eval transition.",
+  "change": "Explicit use_kernels=False with USE_HUB_KERNELS=NO preserves native PyTorch/SDPA execution. Kernel policy is recorded and required. Retains expert-layout/count repairs, converter fix and scoped backups. No optimizer step occurred before this repair.",
+  "retained": "Original training/evaluation settings, benchmark, model revision, prepared inputs, session start, budget and prior logs are retained.",
+  "full_pilot_started": false
+}

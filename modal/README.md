@@ -1,3 +1,5 @@
+> Historical workflow. For new teammate runs use the [current quickstart](../docs/quickstart.md); see the [workflow map](../docs/historical-workflows.md) for this directory's role. Original run instructions and assumptions are retained below.
+
 # Modal: the hosted Nanbeige endpoint (being retired)
 
 This was the team's first setup: Nanbeige4.2-3B hosted on a serverless Modal GPU (L4) behind an authenticated,
@@ -44,7 +46,7 @@ Supported: text chat only. Not supported: streaming or tool calls.
 
 ### 3. Evaluate the model on specific questions from the trial set
 
-The set has 100 graded questions in `trial_eval/trial_eval_100.jsonl`: #1–33 basic, #34–67 intermediate, #68–100 advanced.
+The set has 100 graded questions in `trial_eval/trial_eval_100.jsonl`: #1â€“33 basic, #34â€“67 intermediate, #68â€“100 advanced.
 To look up a question's number: `sed -n 7p trial_eval/trial_eval_100.jsonl | python3 -c "import sys,json;print(json.load(sys.stdin)['question'])"`
 
 **Get the model's answer** (Python 3 only, no installs):
@@ -83,13 +85,13 @@ Your answers and reports stay on your machine; they're git-ignored.
 
 ---
 
-## How it was built (Joy's setup, steps 0–8)
+## How it was built (Joy's setup, steps 0â€“8)
 
 Everything below is for running your **own** copy of the server on your own Modal account.
 
 | File | What it does |
 |---|---|
-| `modal/nanbeige_modal.py` | Step 1–2: download the weights into a Modal Volume (CPU), then test-load them on an L4 GPU |
+| `modal/nanbeige_modal.py` | Step 1â€“2: download the weights into a Modal Volume (CPU), then test-load them on an L4 GPU |
 | `modal/nanbeige_generate_test.py` | Step 3: one-shot generation smoke test on the GPU (no server) |
 | `modal/nanbeige_api_server.py` | Step 4: deployed HTTPS chat API (`/health`, `/v1/models`, `/v1/chat/completions`) |
 | `modal/ask.py` | Ask the hosted model one question from the terminal (stdlib only) |
@@ -163,10 +165,10 @@ modal deploy modal/nanbeige_api_server.py      # the last lines print your endpo
 How it hosts the model:
 
 - `modal deploy` registers the app. No GPU runs until a request arrives (`min_containers=0`).
-- The first request starts one GPU container (L4, falling back to A10G or L40S; `max_containers=1`). The container loads the cached weights from the Volume, with no download, then serves FastAPI. This cold start takes about 1–3 minutes.
+- The first request starts one GPU container (L4, falling back to A10G or L40S; `max_containers=1`). The container loads the cached weights from the Volume, with no download, then serves FastAPI. This cold start takes about 1â€“3 minutes.
 - The container stays warm while requests keep coming and shuts down 60 s after the last one. Billing stops when it shuts down.
 - Requests are handled one at a time, at about 9 tokens/s.
-- Accepted: text-only chat (system/user/assistant), non-streaming, `max_tokens` ≤ 2048, prompt ≤ 4096 tokens.
+- Accepted: text-only chat (system/user/assistant), non-streaming, `max_tokens` â‰¤ 2048, prompt â‰¤ 4096 tokens.
 - Rejected: tool calls, streaming and `response_format`.
 - Redeploying after editing the file keeps the same URL.
 
@@ -174,7 +176,7 @@ How it hosts the model:
 
 Every request must carry a Modal **Proxy Auth Token**. Without it, the request gets a 401.
 
-1. Go to the Modal dashboard, then **Settings → Proxy Auth Tokens → New token**.
+1. Go to the Modal dashboard, then **Settings â†’ Proxy Auth Tokens â†’ New token**.
 2. Copy the template and fill it in:
 
    ```bash
@@ -198,7 +200,7 @@ Every request must carry a Modal **Proxy Auth Token**. Without it, the request g
 
 ## 6. Ask one question
 
-Wake up the server and check its health. The first call after an idle period takes about 1–3 minutes:
+Wake up the server and check its health. The first call after an idle period takes about 1â€“3 minutes:
 
 ```bash
 curl -L -H "Modal-Key: $MODAL_KEY" -H "Modal-Secret: $MODAL_SECRET" $MODAL_URL/health
@@ -223,7 +225,7 @@ Use `curl -L`: Modal redirects requests that take longer than about 150 s.
 ## 7. Trial evaluation (questions #a to #b)
 
 There are 100 graded questions in `trial_eval/trial_eval_100.jsonl`, ordered by difficulty:
-#1–33 are basic, #34–67 intermediate and #68–100 advanced. See `trial_eval/README.txt` for how they were chosen
+#1â€“33 are basic, #34â€“67 intermediate and #68â€“100 advanced. See `trial_eval/README.txt` for how they were chosen
 and how to read the metrics.
 
 ```bash

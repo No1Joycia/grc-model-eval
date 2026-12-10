@@ -1,0 +1,9 @@
+*.sh text eol=lf
+# These qualified assets are byte-fingerprinted; preserve mixed original endings.
+/finetune/** -text
+/serve/templates/nanbeige42.jinja -text
+# Preserve existing template whitespace as part of their recorded checksums.
+/finetune/** whitespace=cr-at-eol
+/finetune/assets/nanbeige42.jinja -whitespace
+/serve/templates/nanbeige42.jinja -whitespace
+/finetune/requirements/nanbeige-gpu.lock whitespace=cr-at-eol,-blank-at-eof

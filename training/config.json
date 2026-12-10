@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "benchmark_commit": "ef01fa7ff195552682dbd2f19c7581111eda584a",
+  "contexts": [8192, 12288, 16384],
+  "peak_memory_gib": 14,
+  "minimum_tool_conversations": 100,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "learning_rate": 0.0001,
+  "epochs": 1,
+  "gradient_accumulation": 8,
+  "warmup_ratio": 0.03,
+  "max_grad_norm": 1.0,
+  "checkpoint_steps": 25,
+  "validation_per_kind": 64,
+  "probe_steps": 3,
+  "loss_chunk_tokens": 64
+}

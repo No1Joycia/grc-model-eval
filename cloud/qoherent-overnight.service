@@ -1,0 +1,16 @@
+[Unit]
+Description=Manually approved Nanbeige queue with backup and hibernation on exit
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/qoherent/hyperstack.json
+
+[Service]
+Type=exec
+ExecStartPre=/opt/qoherent/bootstrap/bin/python /opt/qoherent/control/autopark.py check
+ExecStart=/opt/qoherent/bootstrap/bin/python -u /opt/qoherent/control/runner.py --rclone-config /home/ubuntu/.config/rclone/rclone.conf overnight --execute
+ExecStopPost=/opt/qoherent/bootstrap/bin/python -u /opt/qoherent/control/autopark.py finish
+RuntimeMaxSec=24h
+KillSignal=SIGINT
+TimeoutStopSec=3000
+KillMode=control-group
+# Installed but never enabled or started without explicit training authorization.

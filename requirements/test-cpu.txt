@@ -1,0 +1,5 @@
+# Optional extended CPU-only test environment; install with uv --torch-backend cpu.
+-r ../finetune/requirements/modern-cpu.lock
+torch==2.9.1
+accelerate==1.16.0
+peft @ git+https://github.com/huggingface/peft.git@173dca9bd48a9252f56030a3e0e8763608b93b86

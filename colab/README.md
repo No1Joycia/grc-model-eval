@@ -1,3 +1,5 @@
+> Historical workflow. For new teammate runs use the [current quickstart](../docs/quickstart.md); see the [workflow map](../docs/historical-workflows.md) for this directory's role. Original run instructions and assumptions are retained below.
+
 # Evaluate the model in Google Colab (stage 1: Nanbeige4.2-3B, Q&A)
 
 One notebook, `colab/eval.ipynb`, runs the whole evaluation **in your own Colab session**, on your own Colab credits.
@@ -49,7 +51,7 @@ below; they all give the same notebook.
    - **Branch:** `main`.
 3. A list of notebook files appears. Click **`colab/eval.ipynb`**.
 
-The same GitHub search is also in Colab's **File → Open notebook** dialog (⌘/Ctrl + O, *GitHub* among the sources),
+The same GitHub search is also in Colab's **File â†’ Open notebook** dialog (âŒ˜/Ctrl + O, *GitHub* among the sources),
 but newer Colab layouts don't always show it there. If colab.research.google.com opens an empty *Untitled0.ipynb*,
 that's harmless: delete it later from `MyDrive/Colab Notebooks/`.
 
@@ -59,15 +61,15 @@ that's harmless: delete it later from `MyDrive/Colab Notebooks/`.
    - on GitHub, open `colab/eval.ipynb` and click the **Download raw file** button (the down-arrow icon), or
    - use your local clone: `~/Projects/grc-model-eval/colab/eval.ipynb`.
 2. Go to <https://colab.research.google.com>. In the **Open notebook** dialog, choose the **Upload** tab
-   (or *File → Upload notebook*).
+   (or *File â†’ Upload notebook*).
 3. Click **Browse**, choose `eval.ipynb`, and it opens.
 
 **Saving your copy (optional).** A notebook opened from GitHub isn't saved anywhere you own. If you change the
-settings and want to keep them, use *File → Save a copy in Drive*: it lands in `MyDrive/Colab Notebooks/`. You don't
+settings and want to keep them, use *File â†’ Save a copy in Drive*: it lands in `MyDrive/Colab Notebooks/`. You don't
 need to save it to run it: results go to Drive either way.
 
 **Check the GPU.** The notebook asks for a T4 GPU by itself. To confirm:
-1. Open the menu *Runtime → Change runtime type*.
+1. Open the menu *Runtime â†’ Change runtime type*.
 2. Under *Hardware accelerator*, **T4 GPU** should be selected. Select it if not.
 3. Click **Save**.
 
@@ -76,7 +78,7 @@ The top-right corner then shows **Connect** (or *T4* with RAM/Disk bars once con
 ## Run it
 
 1. In the **Settings** form at the top, set the question range (`START`, `END`), and change anything else if you want.
-2. *Runtime → **Run all***. This runs the Settings cell too. Always start this way rather than clicking the steps one
+2. *Runtime â†’ **Run all***. This runs the Settings cell too. Always start this way rather than clicking the steps one
    by one: Colab **forgets everything when the runtime restarts**, for example right after you change the runtime
    type. If a step says *"... hasn't run in this session"*, just use *Run all* again.
 3. In step 2, a pop-up asks for **Google Drive** access: choose your account and allow it.
@@ -88,7 +90,7 @@ The top-right corner then shows **Connect** (or *T4* with RAM/Disk bars once con
 | Setting | Default | What it does |
 |---|---|---|
 | `QUESTIONS` | blank | Blank = the 100 trial questions in the repo. Or a `.jsonl` file in your Google Drive, given as a path inside My Drive, e.g. `grc-eval-data/questions_v2.jsonl` (see [Data](#data-question-files-in-google-drive)) |
-| `START`, `END` | 1, 100 | Which questions, by line number in the file. In the trial set: #1–33 basic, #34–67 intermediate, #68–100 advanced |
+| `START`, `END` | 1, 100 | Which questions, by line number in the file. In the trial set: #1â€“33 basic, #34â€“67 intermediate, #68â€“100 advanced |
 | `MODEL` | `nanbeige42` | The model, as named in `serve/models.json` |
 | `QUANT` | `q8_0` | `q8_0` (4.1 GB, the team standard) or `q4_k_m` (2.4 GB, smaller, slightly lower quality) |
 | `THINKING` | `off` | `on` lets the model reason before answering: slower, and needs `MAX_TOKENS` of 4096 or more |
@@ -109,11 +111,11 @@ lines and **What to do**.
 | Settings | Reads the form and checks the values | instant | instant | the settings summary line |
 | 1. Check the machine | Confirms there's an NVIDIA GPU; prints GPU, OS, memory, disk | seconds | seconds | `GPU: Tesla T4, ...` |
 | 2. Drive and code | Mounts Drive; clones the repo; checks the question file; names the run and its folders | ~1 min | ~1 min | `run folder: ...` |
-| 3. Install llama.cpp | Downloads the pinned prebuilt CUDA build (~740 MB) and checks it sees the GPU | 1–2 min | 1–2 min | `DONE ... it sees CUDA0: Tesla T4` |
-| 4. Model file | Converts from Hugging Face and saves to Drive, or copies the Drive file back; checks its SHA-256 | 10–15 min | 1–3 min | `check: match` (or the hash to send Joy) |
-| 5. Start the model | Starts llama-server on `127.0.0.1` at a free port (8181 unless taken; Colab uses 8080) and runs the smoke test | 1–2 min | 1–2 min | `all checks passed` |
+| 3. Install llama.cpp | Downloads the pinned prebuilt CUDA build (~740 MB) and checks it sees the GPU | 1â€“2 min | 1â€“2 min | `DONE ... it sees CUDA0: Tesla T4` |
+| 4. Model file | Converts from Hugging Face and saves to Drive, or copies the Drive file back; checks its SHA-256 | 10â€“15 min | 1â€“3 min | `check: match` (or the hash to send Joy) |
+| 5. Start the model | Starts llama-server on `127.0.0.1` at a free port (8181 unless taken; Colab uses 8080) and runs the smoke test | 1â€“2 min | 1â€“2 min | `all checks passed` |
 | 6. Answer | Asks each question and saves each answer to Drive at once | ~30 s per question | same | `ESTIMATE`, one line per answer, `DONE` |
-| 7. Score and report | Stops the model, scores, writes `run_info.json`, shows and downloads the report | 2–4 min | 2–4 min | the score summary and the report |
+| 7. Score and report | Stops the model, scores, writes `run_info.json`, shows and downloads the report | 2â€“4 min | 2â€“4 min | the score summary and the report |
 
 Times are estimates until the first real runs; step 6's ESTIMATE line adjusts once answers have been timed.
 
@@ -130,18 +132,18 @@ A typical answer line in step 6:
 
 ```
 MyDrive/grc-eval/
-├── models/Nanbeige__Nanbeige4.2-3B-b82e54b-b12020/
-│   └── Nanbeige4.2-3B-Q8_0.gguf          the converted model, reused by later sessions
-└── runs/nanbeige42-b82e54b-q8_0-think_off-b12020/
-    ├── answers.jsonl                      every answer, with the settings it was made with
-    ├── answers_q1-30_scores.csv           one row per question (the file names carry your range)
-    ├── answers_q1-30_summary.json         averages by difficulty, task type, GNU Radio
-    ├── answers_q1-30_report.html          questions, answers, reference answers, scores
-    ├── run_info.json                      GPU, llama.cpp build, model file hash, settings, timings
-    └── llama-server.log                   the model server's log
+â”œâ”€â”€ models/Nanbeige__Nanbeige4.2-3B-b82e54b-b12020/
+â”‚   â””â”€â”€ Nanbeige4.2-3B-Q8_0.gguf          the converted model, reused by later sessions
+â””â”€â”€ runs/nanbeige42-b82e54b-q8_0-think_off-b12020/
+    â”œâ”€â”€ answers.jsonl                      every answer, with the settings it was made with
+    â”œâ”€â”€ answers_q1-30_scores.csv           one row per question (the file names carry your range)
+    â”œâ”€â”€ answers_q1-30_summary.json         averages by difficulty, task type, GNU Radio
+    â”œâ”€â”€ answers_q1-30_report.html          questions, answers, reference answers, scores
+    â”œâ”€â”€ run_info.json                      GPU, llama.cpp build, model file hash, settings, timings
+    â””â”€â”€ llama-server.log                   the model server's log
 ```
 
-With the full range (#1–100), the score files are called `answers_scores.csv`, `answers_summary.json` and
+With the full range (#1â€“100), the score files are called `answers_scores.csv`, `answers_summary.json` and
 `answers_report.html`.
 
 Runs with different settings (thinking, quantization, max tokens, another model, another question file) get their own
@@ -157,7 +159,7 @@ with the team. Each teammate's notebook reads it from there. The only exception 
 
 **For the data owner (sharing a folder, one time):**
 1. In Google Drive, create a folder, e.g. `grc-eval-data`, and put the question files in it.
-2. *Right-click the folder → Share*. Add your teammates' Google accounts as **Viewer**.
+2. *Right-click the folder â†’ Share*. Add your teammates' Google accounts as **Viewer**.
 3. **Never change a file that has been used.** Add a new file instead (`questions_v1.jsonl`, `questions_v2.jsonl`,
    ...). Every run records the file it used and the file's SHA-256 in its `run_info.json`, so results can always be
    traced to the exact data.
@@ -166,7 +168,7 @@ with the team. Each teammate's notebook reads it from there. The only exception 
 
 **For everyone else (using a shared folder, one time):**
 1. In Google Drive, open **Shared with me** and find the folder.
-2. *Right-click it → Organize → **Add shortcut** → My Drive*. Colab can only see what's inside *My Drive*, so this
+2. *Right-click it â†’ Organize â†’ **Add shortcut** â†’ My Drive*. Colab can only see what's inside *My Drive*, so this
    step is what makes the folder visible to the notebook.
 3. In the notebook's Settings, set `QUESTIONS` to the file's path inside My Drive, e.g.
    `grc-eval-data/questions_v2.jsonl`, then *Run all*.
@@ -197,10 +199,10 @@ Just *Run all* again:
 
 | What you see | What to do |
 |---|---|
-| `STEP 1/7 FAILED: this runtime has no GPU` | *Runtime → Change runtime type → T4 GPU*, then *Run all*. If no GPU is available, try later. |
+| `STEP 1/7 FAILED: this runtime has no GPU` | *Runtime â†’ Change runtime type â†’ T4 GPU*, then *Run all*. If no GPU is available, try later. |
 | Step 2: `git clone failed ... Remote branch ... not found` | The `BRANCH` in the settings doesn't exist on GitHub (check its spelling, and that it was pushed). |
 | Step 2: `git clone failed ... Authentication failed` or `Repository not found` | `REPO_URL` is wrong, or the repo has been made private again: then add a `GH_TOKEN` secret (a GitHub token that can read it) with *Notebook access*. |
-| Step 3: `the prebuilt llama.cpp can't use this GPU` | Colab's driver is too old for CUDA 12.8. The cell compiles llama.cpp itself (20–40 min, first time only). If that fails too, send the output to Joy. |
+| Step 3: `the prebuilt llama.cpp can't use this GPU` | Colab's driver is too old for CUDA 12.8. The cell compiles llama.cpp itself (20â€“40 min, first time only). If that fails too, send the output to Joy. |
 | Step 4: `sha256 ... expects ...` | The model file differs from the team reference. Delete the file it names (in your Drive's `models/` folder) and *Run all* to convert again. If it still differs, tell Joy. |
 | Step 4: `FIRST CONVERSION ON THIS KIND OF MACHINE` | Not an error: send the printed line to Joy so it becomes the reference. |
 | Step 5: `llama-server stopped ... before it was ready` | Read the server log lines it prints. Out of GPU memory: choose `q4_k_m`. |
@@ -215,12 +217,12 @@ Just *Run all* again:
 **Edits you make in Colab are not sent to GitHub.** When you open the notebook from GitHub, Colab works on its own
 copy. Changing the Settings form (range, thinking, ...) needs no saving at all: just *Run all*.
 
-To keep your own edited copy: *File → **Save a copy in Drive*** (it goes to `MyDrive/Colab Notebooks/`).
+To keep your own edited copy: *File â†’ **Save a copy in Drive*** (it goes to `MyDrive/Colab Notebooks/`).
 
 To change the notebook **for everyone** (needs a collaborator invite from Joy; anyone else can fork the repo and do
 the same on their fork):
-1. *Edit → **Clear all outputs*** first. Otherwise your logs and the report get stored in git.
-2. *File → **Save a copy in GitHub*** → repository `No1Joycia/grc-model-eval`, a **branch** (for example
+1. *Edit â†’ **Clear all outputs*** first. Otherwise your logs and the report get stored in git.
+2. *File â†’ **Save a copy in GitHub*** â†’ repository `No1Joycia/grc-model-eval`, a **branch** (for example
    `yourname/notebook-change`, not `main`), and a short commit message. Colab asks once for permission to write to
    GitHub.
 3. On GitHub, open a pull request from that branch into `main`.
@@ -235,4 +237,4 @@ the repo's scripts (`serve/`, `trial_eval/`), not in the notebook cells, so most
 ## For Joy (maintainer)
 
 - The first Colab conversion prints the Linux Q8_0 hash: add it to `serve/models.json` as
-  `"sha256" → "q8_0" → "Linux-x86_64"`. Every later conversion is then checked against it.
+  `"sha256" â†’ "q8_0" â†’ "Linux-x86_64"`. Every later conversion is then checked against it.

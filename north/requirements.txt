@@ -1,0 +1,10 @@
+torch==2.9.1
+transformers @ git+https://github.com/huggingface/transformers.git@4dd334ed329f1afe55fb9427d2293f72bb9704e6
+peft @ git+https://github.com/huggingface/peft.git@173dca9bd48a9252f56030a3e0e8763608b93b86
+bitsandbytes==0.50.2
+accelerate==1.16.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+Jinja2==3.1.6
+tiktoken==0.13.0
+PyYAML==6.0.3

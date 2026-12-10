@@ -1,0 +1,207 @@
+{
+  "as_of": "2026-12-10",
+  "scope": "small DEV selection and held-out likelihood, not independent full benchmark",
+  "metric_definitions": {
+    "F": "targeted flowgraph-edit tasks passed / attempted",
+    "A": "complete agent-workflow tasks passed / attempted",
+    "validation_loss": "held-out token cross-entropy; lower is better likelihood, not task accuracy"
+  },
+  "nmc_dev": [
+    {
+      "model": "NMC base",
+      "F": "4/10",
+      "A": "5/6"
+    },
+    {
+      "model": "NMC original mixed pilot (307 steps)",
+      "F": "2/10",
+      "A": "3/6"
+    },
+    {
+      "model": "NMC gentle mixed (50 steps)",
+      "F": "1/10",
+      "A": "3/6"
+    },
+    {
+      "model": "NMC Q&A only (50 steps)",
+      "F": "2/10",
+      "A": "5/6"
+    },
+    {
+      "model": "NMC efficient mixed (50 steps)",
+      "F": "0/10",
+      "A": "3/6"
+    }
+  ],
+  "artifacts": {
+    "nmc-adjustment": {
+      "drive": "grc-finetune/hyperstack-runs/final-round-v1/nmc-adjustment",
+      "model": {
+        "label": "sft",
+        "base_revision": "d11e61a842617a22dc328552fa5bb86231ee4f37",
+        "prepared": "e80881b1a325f8933280b6ea3bbbaec56d53e4a4cd70d6dab6acdc9989104e26",
+        "training": "9832f7c30b55b72b3ca95e7fa9183a218e63c5d4e345f9df52e9a915a0993b6b",
+        "llama_build": "b12020",
+        "converter_environment_sha256": "9db5adc27a0491a79f0042ec7ba8681fbaedde746a642cf761243714d70d70d1",
+        "files": {
+          "North-Q8_0.gguf": "d41265656730937b2e022b2bb67f4bd7d58df032ca2b7bcc9171edde13e619bf"
+        },
+        "identity": "d9b84d6112f38dd0785e93166d3d23e1e118bdc547f5d0c7f2d5284943ca111e"
+      },
+      "steps": 50,
+      "before": {
+        "qna": 1.3771567987278104,
+        "trace": 0.7308076191693544
+      },
+      "after": {
+        "qna": 1.352336075156927,
+        "trace": 0.6986008272506297
+      },
+      "completion_sha256": "2f77024ed5961e7cd7756262ba11eecd9b1b9854c3f60939ec13bc355d9ab6e5"
+    },
+    "nmc-qna-pilot": {
+      "drive": "grc-finetune/hyperstack-runs/final-round-v1/nmc-qna-pilot",
+      "model": {
+        "label": "sft",
+        "base_revision": "d11e61a842617a22dc328552fa5bb86231ee4f37",
+        "prepared": "85e5cb180b8450e38090a9bdb25835893b626063f463ef6727b6097231a9d181",
+        "training": "eb0cc58a554c599966c378174950201a583adc8b690a3ef78813c3d7c2115d07",
+        "llama_build": "b12020",
+        "converter_environment_sha256": "9db5adc27a0491a79f0042ec7ba8681fbaedde746a642cf761243714d70d70d1",
+        "files": {
+          "North-Q8_0.gguf": "464f641a49f4da66bcaaa0907bd3c0d459cb491f5e1d1976c066e37c11c110b3"
+        },
+        "identity": "b942e90891997b0ba5f2ea76b1a12d0b461328fe7d4578a58f2341b6052bf719"
+      },
+      "steps": 50,
+      "before": {
+        "qna": 1.3771567987278104,
+        "trace": 0.7308076191693544
+      },
+      "after": {
+        "qna": 1.3329888759180903,
+        "trace": 0.7284351070411503
+      },
+      "completion_sha256": "048a1947c026fc667c90261286a4ca3c705594c2608d2d92dfa0b1644f74b382"
+    },
+    "nmc-efficient-pilot": {
+      "drive": "grc-finetune/hyperstack-runs/final-round-v1/nmc-efficient-pilot",
+      "model": {
+        "label": "sft",
+        "base_revision": "d11e61a842617a22dc328552fa5bb86231ee4f37",
+        "prepared": "574b7dc857a63544916d29d686f0d14ba999914662cb9041bd046ccce6afcbae",
+        "training": "3008709b9b8e9678228ea532c9ff34c18b1b957bbb10273be29177179c0266e7",
+        "llama_build": "b12020",
+        "converter_environment_sha256": "9db5adc27a0491a79f0042ec7ba8681fbaedde746a642cf761243714d70d70d1",
+        "files": {
+          "North-Q8_0.gguf": "1b718e44b2e816e9023639862a3c2df0525bc015370fbdb6dbe722f99cd92535"
+        },
+        "identity": "3be05a15bdd4f34b68425d91da0c5845aa57d09240e7564e89cf300fb60b71fc"
+      },
+      "steps": 50,
+      "before": {
+        "qna": 1.3771567987278104,
+        "trace": 0.7308076191693544
+      },
+      "after": {
+        "qna": 1.355122189503163,
+        "trace": 0.6866122391074896
+      },
+      "completion_sha256": "f74f0c656e854336759098c52e4f4753856ee3ebdd16e61a6306661a37113385"
+    },
+    "nanbeige-final": {
+      "drive": "grc-finetune/hyperstack-runs/final-round-v1/nanbeige-final",
+      "model": {
+        "label": "final",
+        "checkpoint": null,
+        "source": {
+          "prepared": "ba22bccf8a717aa1ad45e65231d35abe975077dcd01beed2b9f0c0946853ff1c",
+          "run": "a0c6c5e6389a6144ffc34a2a61658101bd51aef2b09fadea8973b3aafbcdade0",
+          "checkpoint": null,
+          "result_sha256": "88991793ab1e13760f3e3281b87523442ed6c2f529ac0b168c645fe8c6d21b81"
+        },
+        "files": {
+          "Nanbeige-Q8_0.gguf": "835fbfb8504e3ddb3347d4cb5eea7c3fd5278aaa05831a32f88b6c5a92b9d1aa",
+          "Nanbeige-Q4_K_M.gguf": "2b43170f0fb88dff46b2979ff61eb87ba631c1334e1cb8c3effde0b77e549f9c"
+        },
+        "identity": "d937f427bf72813b5f376bbee55bbb13928746a75146f525f863bc3d95115897"
+      },
+      "steps": 308,
+      "before": {
+        "eval_qna_loss": 1.5198774337768555,
+        "eval_qna_model_preparation_time": 0.005,
+        "eval_qna_runtime": 18.3139,
+        "eval_qna_samples_per_second": 3.495,
+        "eval_qna_steps_per_second": 3.495,
+        "eval_trace_loss": 0.6059558987617493,
+        "eval_trace_model_preparation_time": 0.005,
+        "eval_trace_runtime": 110.7989,
+        "eval_trace_samples_per_second": 0.578,
+        "eval_trace_steps_per_second": 0.578,
+        "eval_loss": 1.0629166662693024
+      },
+      "after": {
+        "eval_qna_loss": 1.1130626201629639,
+        "eval_qna_model_preparation_time": 0.005,
+        "eval_qna_runtime": 17.6451,
+        "eval_qna_samples_per_second": 3.627,
+        "eval_qna_steps_per_second": 3.627,
+        "epoch": 1.0,
+        "eval_trace_loss": 0.30081039667129517,
+        "eval_trace_model_preparation_time": 0.005,
+        "eval_trace_runtime": 112.2749,
+        "eval_trace_samples_per_second": 0.57,
+        "eval_trace_steps_per_second": 0.57,
+        "eval_loss": 0.7069365084171295
+      },
+      "peak_memory_gib": 20.363258838653564
+    }
+  },
+  "decision": "No expanded NMC training: none of the tested candidates preserved baseline DEV performance and met the prospective gate.",
+  "limits": [
+    "Small DEV selection; not independent full benchmark results.",
+    "Knowledge responses generated; formal human grading remains pending.",
+    "Validation loss measures likelihood, not task accuracy.",
+    "This rejects these recipes under this budget; it does not establish that NMC cannot be fine-tuned.",
+    "Nanbeige final training completed; new final-checkpoint DEV results and pipeline qualification are recorded separately."
+  ],
+  "nanbeige_dev": {
+    "drive": "grc-finetune/hyperstack-runs/validation-v1/nanbeige-dev",
+    "baseline": {
+      "F": {
+        "passed": 0,
+        "tasks": 10
+      },
+      "A": {
+        "passed": 0,
+        "tasks": 6
+      }
+    },
+    "final": {
+      "F": {
+        "passed": 3,
+        "tasks": 10,
+        "cap_failures": 6,
+        "invalid_tool_calls": 0
+      },
+      "A": {
+        "passed": 3,
+        "tasks": 6,
+        "cap_failures": 3,
+        "invalid_tool_calls": 0
+      }
+    },
+    "knowledge_responses": 20,
+    "knowledge_length_truncated": 0,
+    "selection_and_serving_match": true,
+    "completion": {
+      "identity": "3a4f8793611604d5acaa6dbe731ececd19cff60e03733d67e1a9975e50cfe506",
+      "files": {
+        "identity.json": "3bab5495468ccde6948e07e2016982667e796efab7f7b60b91b61369e320486b",
+        "F.json": "11b0e7776940bd590f5d03d7e2e2f5a494ff8d60456e692072b379156ca94cdc",
+        "A.json": "6e62a24a158728a611f38250ec22f8e8b1582667d0d9807d96eaac2a20ffa1d3",
+        "K.json": "0210f1495f4ef25be35e15bec998c6c08645f725c764c50e5e278a637fbfeab6"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+id,question,answer,split,group_id
+example-sum,What is 2 plus 2?,4.,train,example-sum
+example-square,What is 3 squared?,9.,train,example-square
+example-subtract,What is 8 minus 3?,5.,validation,example-subtract

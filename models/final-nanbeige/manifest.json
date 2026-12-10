@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "candidate_id": "nanbeige-final-core-v1",
+  "status": "DEV-screened candidate; independent full benchmark pending",
+  "base": {
+    "repository": "Nanbeige/Nanbeige4.2-3B",
+    "revision": "b82e54bd609793562a75cbf9337970a93369eab5"
+  },
+  "training": {
+    "method": "4-bit QLoRA; merged export from unquantized base",
+    "optimizer_steps": 308,
+    "eligible_core_conversations": 2461,
+    "sources": [
+      "qna",
+      "traces"
+    ],
+    "recovery_training_included": false,
+    "context_tokens": 16384,
+    "selected_checkpoint": 308
+  },
+  "provenance": {
+    "historical_artifact_identity": "d937f427bf72813b5f376bbee55bbb13928746a75146f525f863bc3d95115897",
+    "source": {
+      "prepared": "ba22bccf8a717aa1ad45e65231d35abe975077dcd01beed2b9f0c0946853ff1c",
+      "run": "a0c6c5e6389a6144ffc34a2a61658101bd51aef2b09fadea8973b3aafbcdade0",
+      "checkpoint": null,
+      "result_sha256": "88991793ab1e13760f3e3281b87523442ed6c2f529ac0b168c645fe8c6d21b81"
+    },
+    "note": "Historical artifact checkpoint fields are null; checkpoint 308 is selected from the completed training record. This manifest does not rewrite the sealed original."
+  },
+  "private_artifact_folder": "https://drive.google.com/drive/folders/1rzlRsBJUPHpE8hT54pe0__cS1CxhUd2c",
+  "historical_artifact_manifest": "https://drive.google.com/file/d/1MbPJsISorHpcrf_WmX4rq34GaGueyPhX/view",
+  "exports": [
+    {
+      "file": "Nanbeige-Q8_0.gguf",
+      "quantization": "Q8_0",
+      "bytes": 4434787456,
+      "sha256": "835fbfb8504e3ddb3347d4cb5eea7c3fd5278aaa05831a32f88b6c5a92b9d1aa",
+      "url": "https://drive.google.com/file/d/1pIIeV1xWzFbpq0Sn7SmvLGV7WbWTz-md/view",
+      "recommended_for_matched_evaluation": true
+    },
+    {
+      "file": "Nanbeige-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "bytes": 2574808192,
+      "sha256": "2b43170f0fb88dff46b2979ff61eb87ba631c1334e1cb8c3effde0b77e549f9c",
+      "url": "https://drive.google.com/file/d/11yHDXT1brCj1OqzTR5lm9jk3xzSvjl0C/view",
+      "recommended_for_matched_evaluation": false
+    }
+  ],
+  "inference": {
+    "llama_cpp_build": "b12020",
+    "llama_cpp_commit": "0ec4027a2a0183de87c007069adddc06e665f7de",
+    "native_template": "serve/templates/nanbeige42.jinja",
+    "template_sha256": "5e487289d4738fa4f1fd77a35b2eefe2aecee5a22dd929ad981a1edb7781a7d8",
+    "dev_context_tokens": 65536,
+    "dev_thinking": false,
+    "dev_temperature": 0.6,
+    "benchmark_protocol": "Use teammate baseline protocol; record all decoding settings and caps. DEV caps are not a full-benchmark contract."
+  },
+  "access": "Private Drive links require authorized Viewer access. No private training data is required to evaluate the merged GGUF."
+}

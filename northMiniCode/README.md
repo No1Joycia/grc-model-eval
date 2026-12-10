@@ -1,3 +1,5 @@
+> Historical workflow. For new teammate runs use the [current quickstart](../docs/quickstart.md); see the [workflow map](../docs/historical-workflows.md) for this directory's role. Original run instructions and assumptions are retained below.
+
 # North-Mini-Code: raw-mode trial evaluation
 
 This folder asks Cohere's hosted **North-Mini-Code 1.0** the 100 trial questions in
@@ -82,9 +84,9 @@ Each question has one main ("primary") reference and sometimes other passing one
 | `sem_floor` | How similar a reference answer to an *unrelated* question is to this question's references. | The score of "answered the wrong question". |
 | `sem_ceiling` | How similar the teacher answers are to *each other*. | The score of "as good as another expert". |
 | **`sem_norm`** | **Main number.** `sem_best` rescaled per question so that the floor is 0 and the ceiling is 1. | About **1** means as close as another expert's answer (above 1 is possible). About **0** means no closer than an answer to a different question. **Below 0** means worse than that; an empty answer lands here. The per-question rescaling removes the bunching, so questions can be compared and averaged. |
-| `rougeL` | *Word* overlap with the primary reference: the longest run of shared words in order (an F1 score). | 0.1–0.3 is normal for free-form explanations, which word things differently. Treat it as secondary. Calculation answers score higher because formulas and numbers repeat word for word. |
+| `rougeL` | *Word* overlap with the primary reference: the longest run of shared words in order (an F1 score). | 0.1â€“0.3 is normal for free-form explanations, which word things differently. Treat it as secondary. Calculation answers score higher because formulas and numbers repeat word for word. |
 | `num_recall` | Calculation questions only: the share of the key numbers in the reference's final paragraphs that also appear in the answer, within 2%. | 1.0 means every key number matched. It can miss correct numbers written in another form (`1e6` vs `1,000,000`, kHz vs Hz). |
-| `len_ratio` | Answer word count divided by primary-reference word count. | North-Mini-Code runs long (1.5–2.4× on most questions). 0 means an empty answer. |
+| `len_ratio` | Answer word count divided by primary-reference word count. | North-Mini-Code runs long (1.5â€“2.4Ã— on most questions). 0 means an empty answer. |
 | `finish_reason` / `truncated` | Whether each answer finished (`stop`) or hit `--max-tokens` (`length`). `truncated` in the summary counts the `length` answers. | An answer cut off at the limit scores low for that reason alone, so check these before reading the averages. |
 
 **Limits:** these scores measure similarity, not correctness. A fluent answer with one wrong number can still
@@ -96,7 +98,7 @@ score near 1, so read the lowest-scoring answers in the report by hand.
 |---|---|---|
 | `--model` | `north-mini-code-1.0` | the name Cohere's model list gives for this key (`north-mini-code-1-0`, GRC-Agent's spelling, is accepted too) |
 | `--thinking on\|off` | `on` | Cohere recommends reasoning on. **With it off, North-Mini-Code repeated its whole answer twice** in both of two tests (Oct 27, 2026), which would distort the length and similarity scores. |
-| `--max-tokens` | 8192 | the budget covers reasoning **and** the answer. Answers so far used about 900–2,700 tokens, so a budget of 1,536 would cut some off. |
+| `--max-tokens` | 8192 | the budget covers reasoning **and** the answer. Answers so far used about 900â€“2,700 tokens, so a budget of 1,536 would cut some off. |
 | `--temperature` | 0 | deterministic, so a rerun gives (nearly) the same answers |
 | `--min-interval` | 3.5 s | trial keys are rate-limited (reported at about 20 calls/min); 3.5 s keeps a run under that |
 | `--retries` | 4 | on HTTP 429 (rate limit) or 5xx it waits (Retry-After header, else 60 s / 15 s) and retries |

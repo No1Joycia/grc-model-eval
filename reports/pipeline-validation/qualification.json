@@ -1,0 +1,79 @@
+{
+  "package_sha256": "66ee64f271b70cc6df7d43ed1a9c0586540f4832f025ee49918c7766ad647715",
+  "runtime_code_fingerprint": "8b58d962bae886de43479f7748b1231a59c22ba08820e5e8efd1275bc4fcb262",
+  "nanbeige_training_wheel_sha256": "4b771e336a8667a5b530f4b99d90d1ff4c92ba72db3b0534a4ccd2b688633b32",
+  "exact_bundle_walkthrough": {
+    "passed": true,
+    "steps": 2,
+    "synthetic_examples": 6,
+    "private_data": false,
+    "completed_epoch": 1796940987.028211,
+    "limits": "New controller/project on existing VM; reused pinned runtimes and public model cache; not a fresh OS/Colab"
+  },
+  "profiles": {
+    "nanbeige-3b": {
+      "status": "passed engineering checks",
+      "context": 16384,
+      "preflight_peak_gib": 20.34885263442993,
+      "steps": 4,
+      "drive_restore": true,
+      "hf_echo": true,
+      "gguf_echo": true,
+      "timer_preserved": true,
+      "adapter_comparison": {
+        "exact": true,
+        "allclose": true,
+        "max_abs": 0.0
+      },
+      "original_frequency_probe_failed": true,
+      "quality_score": null
+    },
+    "qwen3-4b": {
+      "status": "passed engineering checks",
+      "context": 16384,
+      "preflight_peak_gib": 14.637022018432617,
+      "steps": 4,
+      "drive_restore": true,
+      "hf_echo": true,
+      "gguf_echo": true,
+      "timer_preserved": true,
+      "adapter_comparison": {
+        "exact": true,
+        "allclose": true,
+        "max_abs": 0.0
+      },
+      "original_frequency_probe_failed": false,
+      "quality_score": null
+    }
+  },
+  "cpu_walkthrough": {
+    "read": 6,
+    "quarantined": 0,
+    "excluded": 0,
+    "duplicates": 0,
+    "counts": {
+      "train_trace": 2,
+      "validation_trace": 1,
+      "train_qna": 2,
+      "validation_qna": 1
+    },
+    "over_context": 0,
+    "serialized": 6,
+    "tool_outputs_capped": 0
+  },
+  "hardware": "One NVIDIA A100 80GB PCIe; Linux VM",
+  "fresh_gpu_machine_walkthrough": false,
+  "fresh_colab_walkthrough": false,
+  "stable_all_profiles": false,
+  "unchanged_nanbeige_training_components": {
+    "finetune/training.py": true,
+    "finetune/reproducibility.py": true,
+    "finetune/profiles.py": true,
+    "finetune/config.py": true,
+    "finetune/data.py": true,
+    "finetune/prepare.py": true,
+    "finetune/serialization.py": true,
+    "finetune/backends/model.py": true,
+    "finetune/storage.py": true
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "peak_memory_gib": 35,
+  "required_gpu": "A100"
+}

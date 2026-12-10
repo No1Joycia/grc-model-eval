@@ -18,3 +18,34 @@ proposal/
 
 # per-run eval outputs (commit a specific run deliberately if wanted)
 trial_eval/answers_*
+
+# Local build products, environments and run artifacts
+build/
+dist/
+*.egg-info/
+.venv*/
+.pytest_cache/
+.ruff_cache/
+cache/
+.caches/
+runs/
+checkpoints/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.zip
+*.whl
+*.partial
+trial_eval/.embed_cache_*.npz
+
+# Credentials and private historical cohort (restore from approved private bundle)
+.env.*
+!.env.example
+rclone.conf
+*.pem
+north/cohort.json
+
+# Optional pinned llama.cpp tool build
+tools/llama.cpp/

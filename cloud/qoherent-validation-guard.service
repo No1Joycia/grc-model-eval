@@ -1,0 +1,13 @@
+[Unit]
+Description=Hibernate this Hyperstack VM after current validation ends
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/qoherent/hyperstack.json
+
+[Service]
+Type=exec
+ExecStart=/opt/qoherent/bootstrap/bin/python -u /opt/qoherent/control/autopark.py watch --tmux-session qoherent-smoke
+ExecStopPost=/opt/qoherent/bootstrap/bin/python -u /opt/qoherent/control/autopark.py finish
+TimeoutStopSec=3000
+KillMode=control-group
+# Deliberately no Install section: never automatically resumes after boot.

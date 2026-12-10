@@ -1,0 +1,44 @@
+{
+  "K": [
+    "q_45fc6c868d11acb6",
+    "q_40b62e06a9424b9e",
+    "q_68a09d1c2e3fd6e8",
+    "q_880bbc197ff76afa",
+    "q_7f2720ddb43f6bf5",
+    "q_8cb3c39f61638d75",
+    "q_978a8b499569ac5d",
+    "q_057a4105e8471884",
+    "q_4ebc360fc9cf60b2",
+    "q_e9df1c77a1af5bc9",
+    "q_9cb7ec1c4fb1625e",
+    "q_44435544d03aa444",
+    "q_f0051f3ec0fdf550",
+    "q_7ed74cf6116c6f96",
+    "q_f2a83f65f7b6be68",
+    "q_8c9b8bb7a2fa6c35",
+    "q_9e4bfdf9f4371ff6",
+    "q_86b5e6accaefe963",
+    "q_c3d79ce7e2a57d37",
+    "q_3d83e8ec30610695"
+  ],
+  "F": [
+    "gbf-dev-02",
+    "gbf-dev-46",
+    "gbf-dev-03",
+    "gbf-dev-43",
+    "gbf-dev-16",
+    "gbf-dev-21",
+    "gbf-dev-40",
+    "gbf-dev-18",
+    "gbf-dev-04",
+    "gbf-dev-20"
+  ],
+  "A": [
+    "gba-dev-02",
+    "gba-dev-06",
+    "gba-dev-10",
+    "gba-dev-13",
+    "gba-dev-07",
+    "gba-dev-05"
+  ]
+}

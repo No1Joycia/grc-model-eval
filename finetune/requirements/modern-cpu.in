@@ -1,0 +1,8 @@
+transformers @ git+https://github.com/huggingface/transformers.git@4dd334ed329f1afe55fb9427d2293f72bb9704e6
+tokenizers==0.23.3
+huggingface_hub==2.6.0
+Jinja2==3.1.6
+PyYAML==6.0.3
+jsonschema==4.26.0
+tiktoken==0.13.0
+sentencepiece==0.2.3

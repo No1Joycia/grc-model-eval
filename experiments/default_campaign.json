@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "nanbeige-recipes-v1",
+  "output": "/content/drive/MyDrive/grc-finetune/campaigns/nanbeige-recipes-v1",
+  "dataset": "/content/nanbeige-campaign/dataset/qoherent_v3",
+  "bench": "/content/nanbeige-campaign/grc-bench",
+  "legacy_experiment": "/content/drive/MyDrive/grc-finetune/nanbeige-sft-a100-v3",
+  "budget_hours": 25,
+  "data_seed": 42,
+  "training_seed": 42,
+  "max_steps": 307,
+  "context": 16384,
+  "validation_per_kind": 64,
+  "knowledge_count": 20,
+  "flowgraph_count": 10,
+  "agent_count": 6,
+  "initial_runs": ["mixed_control", "mixed_gentle", "qna_only", "traces_only"],
+  "runs": {
+    "mixed_control": {"kind": "mixed", "learning_rate": 0.0001, "rank": 16, "alpha": 32},
+    "mixed_gentle": {"kind": "mixed", "learning_rate": 0.00005, "rank": 16, "alpha": 32},
+    "qna_only": {"kind": "qna", "learning_rate": 0.0001, "rank": 16, "alpha": 32},
+    "traces_only": {"kind": "trace", "learning_rate": 0.0001, "rank": 16, "alpha": 32},
+    "mixed_recovery": {"kind": "mixed", "learning_rate": 0.0001, "rank": 16, "alpha": 32, "include_recovery": true, "optional": true},
+    "mixed_trace_heavy": {"kind": "mixed", "learning_rate": 0.0001, "rank": 16, "alpha": 32, "trace_fraction": 0.75, "optional": true},
+    "mixed_rank32": {"kind": "mixed", "learning_rate": 0.0001, "rank": 32, "alpha": 64, "optional": true}
+  }
+}
